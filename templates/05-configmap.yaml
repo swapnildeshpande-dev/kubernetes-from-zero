@@ -1,0 +1,11 @@
+# Generate: kubectl create cm app-config --from-literal=APP_ENV=production --from-file=app.conf --dry-run=client -o yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  APP_ENV: production
+  MAX_CONN: "100"                # numbers and true/false in quotes
+  app.conf: |                    # a whole file as one key
+    log_level=info
+    port=8080

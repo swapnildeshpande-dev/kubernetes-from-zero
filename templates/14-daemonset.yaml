@@ -1,0 +1,22 @@
+# One Pod on every node. Tip: generate a Deployment, change kind, delete replicas and strategy.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-agent
+spec:
+  selector:
+    matchLabels:
+      app: node-agent
+  template:
+    metadata:
+      labels:
+        app: node-agent
+    spec:
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule     # also run on the control plane
+      containers:
+        - name: agent
+          image: busybox:1.36
+          command: ["sleep", "infinity"]

@@ -1,0 +1,25 @@
+# Taint a node first:  kubectl taint nodes worker1 env=prod:NoSchedule
+# Label a node first:  kubectl label nodes worker1 disk=ssd
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sched-demo
+spec:
+  nodeSelector:                  # simple: only nodes with this label
+    disk: ssd
+  tolerations:                   # allowed onto tainted nodes
+    - key: env
+      operator: Equal
+      value: prod
+      effect: NoSchedule
+  affinity:
+    nodeAffinity:                # flexible version of nodeSelector
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: disk
+                operator: In
+                values: ["ssd"]
+  containers:
+    - name: app
+      image: nginx:1.27

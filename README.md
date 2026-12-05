@@ -23,6 +23,11 @@ broke and fixed. Each topic also has a short video.
 | 9 | Scheduling (nodeSelector, taints, affinity) | — | — | planned |
 | 10 | Troubleshooting | — | — | planned |
 
+## Templates
+
+[`templates/`](templates/) has a commented template for every common resource (Pod to HPA),
+each starting with the `kubectl ... --dry-run=client -o yaml` command that generates it.
+
 ## The most useful page here
 
 **[`mistakes-log.md`](mistakes-log.md)** lists every real error I hit while learning: the exact
@@ -59,6 +64,7 @@ Every push runs a GitHub Actions workflow, [`.github/workflows/validate.yml`](.g
 03-service/        ClusterIP and NodePort Services + notes
 04-secret/         Secret (dummy values) and how a Pod reads it
 05-configmap/      ConfigMap as env variables and as files
+templates/         20 ready-to-copy YAML templates, each with its kubectl generate command
 shorts/            Script and on-screen text for every Short
 docs/              Content plan and how the videos are made
 mistakes-log.md    Every error I hit and how I fixed it

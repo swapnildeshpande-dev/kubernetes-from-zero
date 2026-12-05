@@ -1,0 +1,26 @@
+# Readiness: no traffic until ready. Liveness: restart when stuck.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: probe-demo
+  labels:
+    app: probe-demo
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+      ports:
+        - containerPort: 80
+      readinessProbe:
+        httpGet:
+          path: /
+          port: 80
+        initialDelaySeconds: 5
+        periodSeconds: 5
+      livenessProbe:
+        httpGet:
+          path: /
+          port: 80
+        initialDelaySeconds: 15
+        periodSeconds: 10
+        failureThreshold: 3

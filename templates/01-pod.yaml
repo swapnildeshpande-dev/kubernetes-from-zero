@@ -1,0 +1,20 @@
+# Generate: kubectl run web --image=nginx --port=80 --dry-run=client -o yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web                      # CHANGE
+  labels:
+    app: web                     # CHANGE: Services find Pods by this
+spec:
+  containers:
+    - name: web                  # CHANGE
+      image: nginx:1.27          # CHANGE
+      ports:
+        - containerPort: 80
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 500m
+          memory: 256Mi

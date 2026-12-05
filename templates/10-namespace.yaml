@@ -1,0 +1,5 @@
+# Generate: kubectl create ns dev --dry-run=client -o yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev

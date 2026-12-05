@@ -1,0 +1,30 @@
+# Generate: kubectl create sa app-sa --dry-run=client -o yaml
+#           kubectl create role pod-reader --verb=get,list,watch --resource=pods --dry-run=client -o yaml
+#           kubectl create rolebinding app-sa-pod-reader --role=pod-reader --serviceaccount=default:app-sa --dry-run=client -o yaml
+# Test:     kubectl auth can-i list pods --as=system:serviceaccount:default:app-sa
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: app-sa
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+rules:
+  - apiGroups: [""]              # "" = core group (pods, services, configmaps)
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: app-sa-pod-reader
+subjects:
+  - kind: ServiceAccount
+    name: app-sa
+    namespace: default
+roleRef:
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io

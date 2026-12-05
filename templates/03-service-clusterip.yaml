@@ -1,0 +1,13 @@
+# Generate: kubectl expose deploy web --port=80 --target-port=80 --dry-run=client -o yaml
+# Remember T-S-P: Type, Selector, Ports
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: web                     # must match Pod labels
+  ports:
+    - port: 80                   # the Service's port
+      targetPort: 80             # must equal containerPort

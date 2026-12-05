@@ -1,0 +1,13 @@
+# Generate: kubectl expose deploy web --type=NodePort --port=80 --dry-run=client -o yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-np
+spec:
+  type: NodePort
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080            # 30000-32767, omit to get a random one
