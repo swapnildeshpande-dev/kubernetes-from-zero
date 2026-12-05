@@ -1,0 +1,25 @@
+# ConfigMap as files
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-vol
+spec:
+  containers:
+    - name: web
+      image: nginx
+      volumeMounts:                # inside the container: WHERE
+        - name: config-vol
+          mountPath: /etc/app      # 3 files: APP_ENV, LOG_LEVEL, MAX_CONN
+        - name: log-vol
+          mountPath: /etc/logging
+          readOnly: true
+  volumes:                         # Pod level, same column as containers: WHAT
+    - name: config-vol
+      configMap:
+        name: app-config
+    - name: log-vol
+      configMap:
+        name: app-config
+        items:                     # only some keys, with a file name
+          - key: LOG_LEVEL
+            path: level.conf

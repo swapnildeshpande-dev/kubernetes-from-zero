@@ -1,0 +1,20 @@
+# ConfigMap as environment variables
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+spec:
+  containers:
+    - name: web
+      image: nginx
+      envFrom:                     # every key, same names
+        - configMapRef:
+            name: app-config
+      env:                         # one key, new name
+        - name: MODE
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: APP_ENV
+      ports:
+        - containerPort: 80

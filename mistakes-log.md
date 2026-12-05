@@ -33,6 +33,10 @@ The YAML parsed, but the fields are wrong. The error names the field path.
 | `nodePort: Forbidden: may not be used when type is 'ClusterIP'` | `nodePort` set but `type` missing | Add `type: NodePort` |
 | `nodePort ... provided port is not in the valid range` | `nodePort: 8080` | Use 30000-32767, e.g. `30080` |
 | `spec.type: Unsupported value: "nodePort"` | Value case | `type: NodePort`. Keys are camelCase (`nodePort`), type values are PascalCase (`NodePort`) |
+| `cannot unmarshal number into Go struct field ConfigMap.data of type string` | `MAX_CONN: 100` in a ConfigMap | Quote it: `MAX_CONN: "100"` (same for `true`, `yes`, ports) |
+| `unknown field "...env[0].valueFrom.SecretKeyRef"` | Capital S | `secretKeyRef` |
+| `unknown field "spec.containers[0].iamge"` | Typo | `image` (catch these with `kubectl apply --dry-run=client`) |
+| Pod stuck in `ContainerCreating`, event `configmap "app-config" not found` | ConfigMap not created yet, or wrong name in the volume | `kubectl get cm`, then match the name |
 
 ## The silent one (no error at all)
 
