@@ -5,6 +5,7 @@ Every YAML here is one I wrote by hand on my own kubeadm cluster (1 control plan
 broke and fixed. Each topic also has a short video.
 
 **Author:** Swapnil Deshpande, Senior DevOps Engineer, 10+ years in Linux and AWS
+
 **Channel:** Cloud with Swapnil, on [YouTube](https://youtube.com/@cloudwithswapnil) and [Instagram](https://instagram.com/cloudwithswapnil)
 
 ## Topics
