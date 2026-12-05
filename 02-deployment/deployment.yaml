@@ -1,0 +1,29 @@
+# Part 2 — Deployment: R (replicas), S (selector), T (template)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels:
+    app: web
+spec:
+  replicas: 3                 # R: how many Pods
+  selector:                   # S: which Pods this Deployment owns
+    matchLabels:
+      app: web
+  template:                   # T: what each Pod looks like (a Pod without apiVersion/kind)
+    metadata:
+      labels:
+        app: web              # must match selector.matchLabels
+    spec:
+      containers:
+        - name: httpd
+          image: httpd:2.4
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          ports:
+            - containerPort: 80

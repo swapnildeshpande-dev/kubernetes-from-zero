@@ -1,0 +1,11 @@
+# Part 3 — ClusterIP Service: stable IP + DNS name inside the cluster
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-svc
+spec:
+  selector:
+    app: web                  # Service uses a plain selector (no matchLabels)
+  ports:
+    - port: 80                # Service port
+      targetPort: 80          # containerPort on the Pod

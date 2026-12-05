@@ -1,0 +1,21 @@
+# Part 1 — a single Pod with labels, resources and a port
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  labels:
+    app: web
+    env: dev
+spec:
+  containers:
+    - name: httpd
+      image: httpd:2.4
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 300m
+          memory: 256Mi
+      ports:
+        - containerPort: 80

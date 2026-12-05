@@ -1,0 +1,13 @@
+# Part 3 — NodePort Service: reachable at <any-node-IP>:30080
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-nodeport
+spec:
+  type: NodePort              # value: capital N, capital P
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080         # key: camelCase; range 30000-32767
