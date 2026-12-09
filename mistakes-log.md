@@ -37,6 +37,14 @@ The YAML parsed, but the fields are wrong. The error names the field path.
 | `unknown field "...env[0].valueFrom.SecretKeyRef"` | Capital S | `secretKeyRef` |
 | `unknown field "spec.containers[0].iamge"` | Typo | `image` (catch these with `kubectl apply --dry-run=client`) |
 | Pod stuck in `ContainerCreating`, event `configmap "app-config" not found` | ConfigMap not created yet, or wrong name in the volume | `kubectl get cm`, then match the name |
+| `failed quota: lab-quota: must specify limits.cpu ... requests.memory` | Namespace has a ResourceQuota on cpu/memory, Pod has no `resources` | Add `resources`, or a LimitRange that fills in defaults |
+| `exceeded quota: lab-quota, requested: pods=1, used: pods=3, limited: pods=3` | Quota budget used up | Delete a Pod or raise the quota |
+| `unknown field "spec.selectors"` | Plural typo in a Deployment | `selector` |
+| `unknown field "spec.template.spec.containers[0].resoruces"` | Typo | `resources` |
+| `Service ... unknown field "ports", "selectors", "type"` | Fields written at the top level of a Service | Put them under `spec:` (and `selector`, not `selectors`) |
+| Pod `CrashLoopBackOff`, event `Liveness probe failed: ... 404` | Liveness checks a path that does not exist | Fix the path/port, or give a slow app a `startupProbe` |
+| nginx Pod never serves, exits after 30s | Copied a busybox example with `args: [/bin/sh, -c, ...]` onto nginx, replacing its command | Copy examples that match the image; no `args` for nginx |
+| `error: Metrics API not available` | metrics-server not installed | Install it (lab: add `--kubelet-insecure-tls`) |
 
 ## The silent one (no error at all)
 
@@ -52,6 +60,12 @@ whole Pod, not the container. Lesson: no error does not mean correct. Always che
 | `kubectl get pods -l app, dev` | Space after the comma: `dev` is read as a Pod name | `-l app,dev` |
 | `kubectl get pods -L prod` | `-L` takes label **keys**, not values | `-L env` |
 | `vim file.yaml cat file.yaml` | Opened 3 files in vim, including one called `cat` | Run the commands separately |
+
+## Patterns I keep repeating
+
+- **Plural keys.** `pods`, `limits`, `requests`, `containers`, `volumes`, `ports`. I wrote `pod`,
+  `limit.cpu`, `request.cpu`, `selectors`; `kubectl apply --dry-run=server` catches all of them.
+- **Wrong level.** `spec:` of a Pod template must sit inside `template:`; Service fields sit under `spec:`.
 
 ## Habits that prevent most of these
 
