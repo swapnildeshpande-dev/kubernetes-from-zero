@@ -1,0 +1,17 @@
+# A Pod that sets its own requests and limits (requests must be <= limits)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test1
+  namespace: quota-lab
+spec:
+  containers:
+    - name: web
+      image: nginx
+      resources:
+        requests:
+          cpu: 200m
+          memory: 256Mi
+        limits:
+          cpu: 500m
+          memory: 512Mi

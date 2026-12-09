@@ -1,0 +1,24 @@
+# Liveness on a file that does not exist yet: restarted every ~20s, then CrashLoopBackOff
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  labels:
+    app: web
+spec:
+  containers:
+    - name: web
+      image: nginx
+      ports:
+        - containerPort: 80
+      readinessProbe:
+        httpGet:
+          path: /ready.html
+          port: 80
+        periodSeconds: 5
+      livenessProbe:
+        httpGet:
+          path: /ready.html
+          port: 80
+        periodSeconds: 5
+        failureThreshold: 3    # 3 failures in a row x 5s = restart after ~15s

@@ -1,0 +1,30 @@
+# startupProbe gives the app 30 x 5s = 150s. Liveness and readiness wait until it passes.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  labels:
+    app: web
+spec:
+  containers:
+    - name: web
+      image: nginx
+      ports:
+        - containerPort: 80
+      startupProbe:
+        httpGet:
+          path: /ready.html
+          port: 80
+        periodSeconds: 5
+        failureThreshold: 30
+      livenessProbe:
+        httpGet:
+          path: /ready.html
+          port: 80
+        periodSeconds: 5
+        failureThreshold: 3
+      readinessProbe:
+        httpGet:
+          path: /ready.html
+          port: 80
+        periodSeconds: 5

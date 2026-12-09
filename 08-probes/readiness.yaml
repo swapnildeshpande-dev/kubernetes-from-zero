@@ -1,0 +1,18 @@
+# Ready only once /ready.html exists. Until then: Running, READY 0/1, no endpoints.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  labels:
+    app: web
+spec:
+  containers:
+    - name: web
+      image: nginx
+      ports:
+        - containerPort: 80
+      readinessProbe:
+        httpGet:
+          path: /ready.html
+          port: 80
+        periodSeconds: 5

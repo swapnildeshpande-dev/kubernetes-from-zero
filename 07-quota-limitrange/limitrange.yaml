@@ -1,0 +1,15 @@
+# Defaults for every container that does not set its own resources
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: lab-limits
+  namespace: quota-lab
+spec:
+  limits:
+    - type: Container
+      default:            # used as the limit
+        cpu: 500m
+        memory: 512Mi
+      defaultRequest:     # used as the request
+        cpu: 200m
+        memory: 256Mi

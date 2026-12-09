@@ -1,0 +1,33 @@
+# The same Deployment and Service names can live in dev and in prod
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-svc
+  namespace: dev
+spec:
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 80
